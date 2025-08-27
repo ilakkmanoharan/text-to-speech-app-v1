@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for pink theme, dark mode toggle, and animations */
+        .dark-mode-toggle {
+            transition: all 0.3s ease;
+        }
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+        }
+        #textInput {
+            resize: vertical;
+        }
+        #readButton:hover {
+            transform: translateY(-2px);
+        }
+        /* Pink theme overrides */
+        .bg-pink-theme {
+            background-color: #fce7f3; /* Soft pink for light mode */
+        }
+        .dark .bg-pink-theme {
+            background-color: #2d1b2a; /* Darker pinkish-gray for dark mode */
+        }
+        .border-pink-theme {
+            border-color: #f472b6; /* Vibrant pink for borders */
+        }
+        .text-pink-theme {
+            color: #db2777; /* Bright pink for text */
+        }
+        .bg-button-pink {
+            background-color: #ec4899; /* Pink button */
+        }
+        .hover\:bg-button-pink-hover:hover {
+            background-color: #db2777; /* Darker pink on hover */
+        }
+    </style>
+</head>
+<body class="bg-pink-theme dark:bg-pink-theme text-gray-900 dark:text-gray-100 min-h-screen flex flex-col items-center justify-center p-4 transition-colors duration-300">
+    <div class="w-full max-w-2xl bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+        <div class="flex justify-between items-center mb-4">
+            <h1 class="text-2xl font-bold text-pink-theme dark:text-pink-theme">Text to Speech with Amazon Polly</h1>
+            <button id="darkModeToggle" class="dark-mode-toggle p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                <svg class="w-6 h-6 text-pink-theme" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+            </button>
+        </div>
+        <textarea id="textInput" placeholder="Enter up to 2000 words here..." class="w-full h-64 p-4 border border-pink-theme dark:border-pink-theme rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 dark:bg-gray-700 dark:text-gray-100 text-lg resize-y"></textarea>
+        <div class="flex space-x-4 mt-4">
+            <select id="voiceSelect" class="w-1/2 p-3 border border-pink-theme dark:border-pink-theme rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500 dark:bg-gray-700 dark:text-gray-100">
+                <option value="">Select a voice</option>
+            </select>
+            <button id="readButton" class="w-1/2 bg-button-pink text-white p-3 rounded-lg hover:bg-button-pink-hover transition-transform duration-200">Read Aloud</button>
+        </div>
+        <audio id="audioPlayer" controls class="w-full mt-4" style="display: none;"></audio>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Dark mode toggle
+        const toggleButton = document.getElementById('darkModeToggle');
+        toggleButton.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+        });
+        // Load dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark');
+        }
+    </script>
+</body>
+</html>
+
